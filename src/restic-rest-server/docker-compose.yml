@@ -1,0 +1,80 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official restic REST Server image (restic/rest-server
+    # on Docker Hub, the project's own image),
+    # version-pinned to the 0.15.0 release for both amd64
+    # and arm64 (verified from the registry manifest
+    # list), not latest.
+    image: restic/rest-server:0.15.0
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /data is the server's repository directory (the
+      # image's declared volume, DATA_DIRECTORY=/data):
+      # every restic backup repository lives here,
+      # together with the generated login password file
+      # (.password) and the .htpasswd file (see the
+      # entrypoint below). Mounting the TOS data folder
+      # keeps the backups across restarts and upgrades.
+      # An empty data folder is safe: the wrapper creates
+      # the login user on first start and the restic
+      # client creates the repository directories when it
+      # first connects (verified live).
+      - /Volume1/DockerAppData/__APP_ID__/data:/data
+    # REST backend API port only (8000 inside the
+    # container). There is no web UI; the restic backup
+    # client connects with a rest: repository URL.
+    ports:
+      - "18162:8000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # The server refuses to serve without a login user
+    # (an empty .htpasswd means every request is
+    # rejected), and shipping a fixed password would
+    # ship a known credential, so this entrypoint
+    # wrapper replaces it: on first start it generates
+    # a random password, saves it as .password in the
+    # TOS data folder (mode 600) and creates the login
+    # user "restic" in /data/.htpasswd with the image's
+    # own htpasswd tool (bcrypt). On later starts the
+    # existing .htpasswd is left untouched, so users
+    # added or changed by hand are preserved. Read
+    # .password and use
+    # rest:http://restic:<password>@<NAS address>:18162/
+    # as the restic repository URL. Keep .password
+    # private and backed up with the data folder:
+    # anyone who can read it can access the backup
+    # repositories. Then it execs the image's own
+    # entrypoint, which starts rest-server with
+    # authentication enabled.
+    entrypoint: ["sh", "-c", "if [ ! -s /data/.htpasswd ]; then if [ ! -s /data/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /data/.password && chmod 600 /data/.password; fi; htpasswd -B -i -c /data/.htpasswd restic < /data/.password; fi; exec /entrypoint.sh"]
+    # The connection is plain HTTP and the login
+    # password is sent unencrypted, so use it only on a
+    # trusted LAN and never expose it to the internet
+    # (see the .lang, disclosed in all 26 languages).
+    # The restic repositories themselves are encrypted
+    # by the client, but the server login is not.
+    healthcheck:
+      # The image ships no healthcheck of its own, so
+      # the compose adds one. The image is Alpine-based
+      # and ships BusyBox wget (verified live); there is
+      # no curl. An unauthenticated request to / is
+      # answered 401 by the running server, so the probe
+      # checks that an HTTP response line comes back at
+      # all. Proxy variables are unset first so the
+      # probe always goes directly to loopback even if
+      # the host environment defines a proxy. Verified
+      # live: exit 0 against the running server, exit 1
+      # against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -S -O /dev/null http://127.0.0.1:8000/ 2>&1 | grep -q 'HTTP/'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18162
+    protocol: http

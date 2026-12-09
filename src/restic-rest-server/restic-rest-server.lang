@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the restic REST Server TOS 7 Docker application.
+# File name MUST be: restic-rest-server.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server 将您的 TerraMaster NAS 变为 restic 备份客户端的备份仓库服务器：客户端通过 HTTP 以 rest: 后端连接，将加密的备份数据保存在 TOS 数据文件夹中，全部在单个容器内。基于官方 restic/rest-server 容器镜像打包（BSD-2-Clause）。没有网页界面，请使用 restic 客户端。登录用户为 restic，其密码在首次启动时随机生成并保存在数据文件夹的 .password 文件中。请读取该文件，并使用 rest:http://restic:<password>@<NAS 地址>:18162/ 作为仓库 URL。请妥善保管 .password 并随数据一起备份。连接为明文 HTTP，密码以未加密方式发送：请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 8 MB。"
+
+[zh-hk]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server 將您的 TerraMaster NAS 變為 restic 備份用戶端的備份倉庫伺服器：用戶端透過 HTTP 以 rest: 後端連接，將加密的備份資料保存在 TOS 資料資料夾中，全部在單個容器內。基於官方 restic/rest-server 容器映像打包（BSD-2-Clause）。沒有網頁介面，請使用 restic 用戶端。登入使用者為 restic，其密碼在首次啟動時隨機產生並保存在資料資料夾的 .password 檔案中。請讀取該檔案，並使用 rest:http://restic:<password>@<NAS 位址>:18162/ 作為倉庫 URL。請妥善保管 .password 並隨資料一起備份。連線為明文 HTTP，密碼以未加密方式傳送：請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 8 MB。"
+
+[en-us]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server turns your TerraMaster NAS into a backup repository server for the restic backup client: clients connect over HTTP with the rest: backend and store encrypted backup data in the TOS data folder, in a single container. Packaged from the official restic/rest-server container image (BSD-2-Clause). There is no web UI; use the restic client. The login user is restic; its password is generated randomly on first start and saved as .password in the data folder. Read that file and use rest:http://restic:<password>@<NAS address>:18162/ as the repository URL. Keep .password private and backed up with your data. The connection is plain HTTP and the password is sent unencrypted: trusted LAN only, never expose it to the internet. The first download is about 8 MB."
+
+[ko-kr]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server는 TerraMaster NAS를 restic 백업 클라이언트용 백업 저장소 서버로 만듭니다. 클라이언트는 HTTP로 rest: 백엔드에 연결하여 암호화된 백업 데이터를 TOS 데이터 폴더에 저장하며, 모두 단일 컨테이너에서 동작합니다. 공식 restic/rest-server 컨테이너 이미지(BSD-2-Clause)로 패키징되었습니다. 웹 UI는 없으며 restic 클라이언트를 사용하십시오. 로그인 사용자는 restic이며 비밀번호는 첫 시작 시 무작위로 생성되어 데이터 폴더의 .password 파일에 저장됩니다. 그 파일을 읽고 rest:http://restic:<password>@<NAS 주소>:18162/ 를 저장소 URL로 사용하십시오. .password를 비공개로 유지하고 데이터와 함께 백업하십시오. 연결은 평문 HTTP이며 비밀번호가 암호화되지 않은 채 전송되므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 8 MB입니다."
+
+[ja-jp]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server は TerraMaster NAS を restic バックアップクライアント用のバックアップリポジトリサーバーにします。クライアントは HTTP で rest: バックエンドに接続し、暗号化されたバックアップデータを TOS データフォルダに保存します。すべて単一のコンテナで動作します。公式 restic/rest-server コンテナイメージ（BSD-2-Clause）でパッケージングされています。ウェブ UI はありません。restic クライアントを使用してください。ログインユーザーは restic で、パスワードは初回起動時にランダム生成され、データフォルダの .password ファイルに保存されます。そのファイルを読んで、リポジトリ URL として rest:http://restic:<password>@<NAS のアドレス>:18162/ を使用してください。.password は非公開に保ち、データと一緒にバックアップしてください。接続は平文 HTTP でパスワードも暗号化されずに送信されるため、信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 8 MB です。"
+
+[de-de]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server macht Ihr TerraMaster NAS zu einem Backup-Repository-Server für den restic-Backup-Client: Clients verbinden sich per HTTP über das rest:-Backend und speichern verschlüsselte Backup-Daten im TOS-Datenordner, in einem einzigen Container. Gepackt aus dem offiziellen restic/rest-server-Container-Image (BSD-2-Clause). Es gibt keine Weboberfläche; verwenden Sie den restic-Client. Der Anmeldebenutzer ist restic; sein Passwort wird beim ersten Start zufällig erzeugt und als .password im Datenordner gespeichert. Lesen Sie diese Datei und verwenden Sie rest:http://restic:<password>@<NAS-Adresse>:18162/ als Repository-URL. Halten Sie .password privat und sichern Sie sie mit Ihren Daten. Die Verbindung ist unverschlüsseltes HTTP und das Passwort wird unverschlüsselt gesendet: nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Der erste Download beträgt etwa 8 MB."
+
+[fr-fr]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server transforme votre NAS TerraMaster en serveur de dépôt de sauvegarde pour le client de sauvegarde restic : les clients se connectent en HTTP via le backend rest: et stockent les données de sauvegarde chiffrées dans le dossier de données TOS, dans un seul conteneur. Packagé à partir de l'image de conteneur officielle restic/rest-server (BSD-2-Clause). Il n'y a pas d'interface web ; utilisez le client restic. L'utilisateur de connexion est restic ; son mot de passe est généré aléatoirement au premier démarrage et enregistré sous le nom .password dans le dossier de données. Lisez ce fichier et utilisez rest:http://restic:<password>@<adresse du NAS>:18162/ comme URL du dépôt. Gardez .password privé et sauvegardez-le avec vos données. La liaison est en HTTP en clair et le mot de passe est envoyé sans chiffrement : réseau local de confiance uniquement, ne l'exposez jamais à Internet. Le premier téléchargement est d'environ 8 Mo."
+
+[it-it]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server trasforma il tuo NAS TerraMaster in un server di repository di backup per il client di backup restic: i client si connettono via HTTP con il backend rest: e conservano i dati di backup cifrati nella cartella dati TOS, in un singolo container. Pacchettizzato dall'immagine container ufficiale restic/rest-server (BSD-2-Clause). Non c'è un'interfaccia web; usa il client restic. L'utente di accesso è restic; la sua password viene generata casualmente al primo avvio e salvata come .password nella cartella dati. Leggi quel file e usa rest:http://restic:<password>@<indirizzo NAS>:18162/ come URL del repository. Mantieni .password privato e copialo insieme ai tuoi dati. La connessione è HTTP in chiaro e la password viene inviata senza cifratura: solo LAN fidata, non esporlo mai a Internet. Il primo download è di circa 8 MB."
+
+[es-es]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server convierte tu NAS TerraMaster en un servidor de repositorios de copias de seguridad para el cliente de copias restic: los clientes se conectan por HTTP con el backend rest: y guardan los datos de copia cifrados en la carpeta de datos de TOS, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial restic/rest-server (BSD-2-Clause). No hay interfaz web; usa el cliente restic. El usuario de inicio de sesión es restic; su contraseña se genera aleatoriamente en el primer inicio y se guarda como .password en la carpeta de datos. Lee ese archivo y usa rest:http://restic:<password>@<dirección del NAS>:18162/ como URL del repositorio. Mantén .password privado y haz copia junto con tus datos. La conexión es HTTP sin cifrar y la contraseña se envía sin cifrar: solo en una LAN de confianza, nunca lo expongas a Internet. La primera descarga es de unos 8 MB."
+
+[hu-hu]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "A restic REST Server a TerraMaster NAS-t a restic biztonsági mentési kliens tárolószerverévé teszi: a kliensek HTTP-n, a rest: háttérrendszerrel csatlakoznak, és a titkosított mentési adatokat a TOS adatkönyvtárában tárolják, egyetlen konténerben. A hivatalos restic/rest-server konténerképből csomagolva (BSD-2-Clause). Nincs webes felület; használja a restic klienst. A bejelentkezési felhasználó a restic; jelszava az első indításkor véletlenszerűen generálódik, és .password néven az adatkönyvtárba kerül. Olvassa el ezt a fájlt, és használja a rest:http://restic:<password>@<NAS-cím>:18162/ címet tároló URL-ként. Tartsa a .password fájlt privátként, és készítsen róla biztonsági másolatot az adataival együtt. A kapcsolat titkosítatlan HTTP, és a jelszó titkosítás nélkül kerül elküldésre: csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 8 MB."
+
+[pl-pl]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server zmienia Twój NAS TerraMaster w serwer repozytorium kopii zapasowych dla klienta restic: klienci łączą się przez HTTP z backendem rest: i przechowują zaszyfrowane dane kopii w folderze danych TOS, w jednym kontenerze. Spakowane z oficjalnego obrazu kontenera restic/rest-server (BSD-2-Clause). Nie ma interfejsu webowego; użyj klienta restic. Użytkownik logowania to restic; jego hasło jest generowane losowo przy pierwszym uruchomieniu i zapisywane jako .password w folderze danych. Odczytaj ten plik i użyj rest:http://restic:<password>@<adres NAS>:18162/ jako adresu URL repozytorium. Trzymaj .password prywatnie i twórz jego kopię wraz z danymi. Połączenie to zwykły HTTP, a hasło jest wysyłane bez szyfrowania: tylko zaufana sieć LAN, nigdy nie wystawiaj go do internetu. Pierwsze pobranie to około 8 MB."
+
+[tr-tr]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server, TerraMaster NAS'ınızı restic yedekleme istemcisi için bir yedek deposu sunucusuna dönüştürür: istemciler HTTP üzerinden rest: arka ucuyla bağlanır ve şifreli yedek verilerini TOS veri klasöründe, tek bir kapsayıcıda saklar. Resmi restic/rest-server kapsayıcı görüntüsünden paketlenmiştir (BSD-2-Clause). Web arayüzü yoktur; restic istemcisini kullanın. Oturum açma kullanıcısı restic'tir; parolası ilk başlatmada rastgele üretilir ve veri klasöründe .password olarak kaydedilir. Bu dosyayı okuyun ve depo URL'si olarak rest:http://restic:<password>@<NAS adresi>:18162/ kullanın. .password dosyasını gizli tutun ve verilerinizle birlikte yedekleyin. Bağlantı düz HTTP'dir ve parola şifrelenmeden gönderilir: yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 8 MB'dir."
+
+[ru-ru]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server превращает ваш NAS TerraMaster в сервер репозиториев резервных копий для клиента restic: клиенты подключаются по HTTP через бэкенд rest: и хранят зашифрованные данные копий в папке данных TOS, в одном контейнере. Упаковано из официального образа контейнера restic/rest-server (BSD-2-Clause). Веб-интерфейса нет; используйте клиент restic. Пользователь для входа — restic; его пароль случайно генерируется при первом запуске и сохраняется как .password в папке данных. Прочитайте этот файл и используйте rest:http://restic:<password>@<адрес NAS>:18162/ как URL репозитория. Храните .password в тайне и делайте его резервную копию вместе с данными. Соединение — обычный HTTP, а пароль отправляется без шифрования: только доверенная локальная сеть, никогда не открывайте доступ из интернета. Первая загрузка — около 8 МБ."
+
+[pt-pt]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "O restic REST Server transforma o seu NAS TerraMaster num servidor de repositórios de cópias de segurança para o cliente restic: os clientes ligam-se por HTTP com o backend rest: e guardam os dados de cópia cifrados na pasta de dados do TOS, num único contentor. Empacotado a partir da imagem de contentor oficial restic/rest-server (BSD-2-Clause). Não há interface web; utilize o cliente restic. O utilizador de início de sessão é restic; a sua palavra-passe é gerada aleatoriamente no primeiro arranque e guardada como .password na pasta de dados. Leia esse ficheiro e utilize rest:http://restic:<password>@<endereço do NAS>:18162/ como URL do repositório. Mantenha .password privado e faça cópia de segurança juntamente com os seus dados. A ligação é HTTP simples e a palavra-passe é enviada sem cifragem: apenas LAN de confiança, nunca o exponha à Internet. O primeiro download é de cerca de 8 MB."
+
+[cs-cz]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server mění váš NAS TerraMaster na server zálohovacích úložišť pro zálohovacího klienta restic: klienti se připojují přes HTTP s backendem rest: a ukládají šifrovaná zálohovací data do datové složky TOS, v jediném kontejneru. Zabaleno z oficiálního kontejnerového obrazu restic/rest-server (BSD-2-Clause). Webové rozhraní neexistuje; použijte klienta restic. Přihlašovací uživatel je restic; jeho heslo se při prvním spuštění náhodně vygeneruje a uloží jako .password do datové složky. Přečtěte tento soubor a použijte rest:http://restic:<password>@<adresa NAS>:18162/ jako URL úložiště. Soubor .password udržujte v soukromí a zálohujte jej spolu s daty. Připojení je prosté HTTP a heslo se odesílá nešifrovaně: pouze důvěryhodná LAN, nikdy jej nevystavujte internetu. První stažení je přibližně 8 MB."
+
+[da-dk]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server gør din TerraMaster NAS til en server for backup-arkiver til restic-backupklienten: klienter forbinder via HTTP med rest:-backend'en og gemmer krypterede backupdata i TOS-datamappen, i en enkelt container. Pakket fra det officielle restic/rest-server-containerimage (BSD-2-Clause). Der er ingen webgrænseflade; brug restic-klienten. Loginbrugeren er restic; adgangskoden genereres tilfældigt ved første start og gemmes som .password i datamappen. Læs filen, og brug rest:http://restic:<password>@<NAS-adresse>:18162/ som arkiv-URL. Hold .password privat, og sikkerhedskopiér den sammen med dine data. Forbindelsen er almindelig HTTP, og adgangskoden sendes ukrypteret: kun på et betroet LAN, udsæt den aldrig for internettet. Den første download er cirka 8 MB."
+
+[nl-nl]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server maakt van uw TerraMaster NAS een server voor back-uprepository's voor de restic-back-upclient: clients verbinden via HTTP met de rest:-backend en bewaren versleutelde back-upgegevens in de TOS-gegevensmap, in één container. Verpakt vanuit de officiële restic/rest-server-containerimage (BSD-2-Clause). Er is geen webinterface; gebruik de restic-client. De inloggebruiker is restic; het wachtwoord wordt bij de eerste start willekeurig gegenereerd en als .password in de gegevensmap opgeslagen. Lees dat bestand en gebruik rest:http://restic:<password>@<NAS-adres>:18162/ als repository-URL. Houd .password privé en maak er een back-up van samen met uw gegevens. De verbinding is gewoon HTTP en het wachtwoord wordt onversleuteld verzonden: alleen op een vertrouwd LAN, stel het nooit bloot aan internet. De eerste download is ongeveer 8 MB."
+
+[nb-no]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server gjør TerraMaster NAS-en din til en server for sikkerhetskopiarkiver for restic-klienten: klienter kobler til via HTTP med rest:-backend og lagrer krypterte sikkerhetskopidata i TOS-datamappen, i én container. Pakket fra det offisielle restic/rest-server-containerbildet (BSD-2-Clause). Det finnes ikke noe webgrensesnitt; bruk restic-klienten. Innloggingsbrukeren er restic; passordet genereres tilfeldig ved første oppstart og lagres som .password i datamappen. Les filen og bruk rest:http://restic:<password>@<NAS-adresse>:18162/ som arkiv-URL. Hold .password privat og ta sikkerhetskopi av den sammen med dataene dine. Forbindelsen er vanlig HTTP, og passordet sendes ukryptert: kun på et betrodd LAN, aldri eksponer den for internett. Den første nedlastingen er omtrent 8 MB."
+
+[sv-se]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server gör din TerraMaster NAS till en server för backuparkiv för restic-klienten: klienter ansluter via HTTP med rest:-backend och lagrar krypterade backupdata i TOS-datamappen, i en enda container. Paketerat från den officiella restic/rest-server-containeravbildningen (BSD-2-Clause). Det finns inget webbgränssnitt; använd restic-klienten. Inloggningsanvändaren är restic; lösenordet genereras slumpmässigt vid första start och sparas som .password i datamappen. Läs filen och använd rest:http://restic:<password>@<NAS-adress>:18162/ som arkiv-URL. Håll .password privat och säkerhetskopiera den tillsammans med dina data. Anslutningen är vanlig HTTP och lösenordet skickas okrypterat: endast på ett betrott LAN, exponera den aldrig mot internet. Den första nedladdningen är cirka 8 MB."
+
+[el-gr]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "Το restic REST Server μετατρέπει το TerraMaster NAS σας σε διακομιστή αποθετηρίων αντιγράφων ασφαλείας για τον πελάτη restic: οι πελάτες συνδέονται μέσω HTTP με το backend rest: και αποθηκεύουν κρυπτογραφημένα δεδομένα αντιγράφων στον φάκελο δεδομένων TOS, σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ restic/rest-server (BSD-2-Clause). Δεν υπάρχει διεπαφή ιστού· χρησιμοποιήστε τον πελάτη restic. Ο χρήστης σύνδεσης είναι restic· ο κωδικός του δημιουργείται τυχαία κατά την πρώτη εκκίνηση και αποθηκεύεται ως .password στον φάκελο δεδομένων. Διαβάστε αυτό το αρχείο και χρησιμοποιήστε το rest:http://restic:<password>@<διεύθυνση NAS>:18162/ ως URL αποθετηρίου. Κρατήστε το .password ιδιωτικό και δημιουργήστε αντίγραφό του μαζί με τα δεδομένα σας. Η σύνδεση είναι απλό HTTP και ο κωδικός αποστέλλεται χωρίς κρυπτογράφηση: μόνο σε αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Η πρώτη λήψη είναι περίπου 8 MB."
+
+[ro-ro]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server transformă NAS-ul TerraMaster într-un server de depozite de backup pentru clientul restic: clienții se conectează prin HTTP cu backend-ul rest: și stochează datele de backup criptate în folderul de date TOS, într-un singur container. Împachetat din imaginea oficială de container restic/rest-server (BSD-2-Clause). Nu există interfață web; folosiți clientul restic. Utilizatorul de autentificare este restic; parola sa este generată aleatoriu la prima pornire și salvată ca .password în folderul de date. Citiți acel fișier și folosiți rest:http://restic:<password>@<adresa NAS>:18162/ ca URL al depozitului. Păstrați .password privat și faceți-i copie de siguranță împreună cu datele. Conexiunea este HTTP simplu, iar parola este trimisă necriptată: doar LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare este de aproximativ 8 MB."
+
+[th-th]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server เปลี่ยน TerraMaster NAS ของคุณให้เป็นเซิร์ฟเวอร์ที่เก็บข้อมูลสำรองสำหรับไคลเอนต์สำรองข้อมูล restic: ไคลเอนต์เชื่อมต่อผ่าน HTTP ด้วยแบ็กเอนด์ rest: และจัดเก็บข้อมูลสำรองที่เข้ารหัสไว้ในโฟลเดอร์ข้อมูล TOS ภายในคอนเทนเนอร์เดียว แพ็กเกจจากอิมเมจคอนเทนเนอร์ทางการ restic/rest-server (BSD-2-Clause) ไม่มีเว็บ UI โปรดใช้ไคลเอนต์ restic ผู้ใช้สำหรับเข้าสู่ระบบคือ restic รหัสผ่านจะถูกสร้างแบบสุ่มเมื่อเริ่มครั้งแรกและบันทึกเป็น .password ในโฟลเดอร์ข้อมูล อ่านไฟล์นั้นและใช้ rest:http://restic:<password>@<ที่อยู่ NAS>:18162/ เป็น URL ของที่เก็บข้อมูล เก็บ .password ไว้เป็นส่วนตัวและสำรองไว้พร้อมกับข้อมูลของคุณ การเชื่อมต่อเป็น HTTP แบบธรรมดาและรหัสผ่านถูกส่งโดยไม่เข้ารหัส: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดเผยสู่อินเทอร์เน็ตเด็ดขาด การดาวน์โหลดครั้งแรกประมาณ 8 MB"
+
+[vi-vn]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server biến NAS TerraMaster của bạn thành máy chủ kho lưu trữ sao lưu cho ứng dụng khách sao lưu restic: các ứng dụng khách kết nối qua HTTP bằng backend rest: và lưu dữ liệu sao lưu đã mã hóa trong thư mục dữ liệu TOS, trong một container duy nhất. Được đóng gói từ hình ảnh container chính thức restic/rest-server (BSD-2-Clause). Không có giao diện web; hãy dùng ứng dụng khách restic. Người dùng đăng nhập là restic; mật khẩu của nó được tạo ngẫu nhiên khi khởi động lần đầu và lưu dưới dạng .password trong thư mục dữ liệu. Hãy đọc tệp đó và dùng rest:http://restic:<password>@<địa chỉ NAS>:18162/ làm URL kho lưu trữ. Giữ .password ở chế độ riêng tư và sao lưu cùng với dữ liệu của bạn. Kết nối là HTTP thường và mật khẩu được gửi không mã hóa: chỉ dùng trong LAN đáng tin cậy, không bao giờ phơi bày ra internet. Lần tải xuống đầu tiên khoảng 8 MB."
+
+[id-id]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server mengubah NAS TerraMaster Anda menjadi server repositori cadangan untuk klien cadangan restic: klien terhubung melalui HTTP dengan backend rest: dan menyimpan data cadangan terenkripsi di folder data TOS, dalam satu kontainer. Dikemas dari image kontainer resmi restic/rest-server (BSD-2-Clause). Tidak ada UI web; gunakan klien restic. Pengguna login adalah restic; kata sandinya dibuat secara acak saat pertama kali dimulai dan disimpan sebagai .password di folder data. Baca file tersebut dan gunakan rest:http://restic:<password>@<alamat NAS>:18162/ sebagai URL repositori. Jaga .password tetap privat dan cadangkan bersama data Anda. Koneksi adalah HTTP biasa dan kata sandi dikirim tanpa enkripsi: hanya LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 8 MB."
+
+[ar-sa]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "يحوّل restic REST Server جهاز TerraMaster NAS الخاص بك إلى خادم لمستودعات النسخ الاحتياطي لعميل النسخ الاحتياطي restic: يتصل العملاء عبر HTTP باستخدام الواجهة الخلفية rest: ويخزّنون بيانات النسخ الاحتياطي المشفرة في مجلد بيانات TOS، داخل حاوية واحدة. مُغلّف من صورة الحاوية الرسمية restic/rest-server (BSD-2-Clause). لا توجد واجهة ويب؛ استخدم عميل restic. مستخدم تسجيل الدخول هو restic؛ يتم إنشاء كلمة مروره عشوائيًا عند أول تشغيل وتُحفظ باسم .password في مجلد البيانات. اقرأ ذلك الملف واستخدم rest:http://restic:<password>@<عنوان NAS>:18162/ كعنوان URL للمستودع. حافظ على خصوصية .password وانسخه احتياطيًا مع بياناتك. الاتصال HTTP عادي وكلمة المرور تُرسل دون تشفير: شبكة LAN موثوقة فقط، ولا تعرّضه للإنترنت أبدًا. التنزيل الأول حوالي 8 ميغابايت."
+
+[he-il]
+name = "restic REST Server"
+auth = "__PUBLISHER__"
+descript = "restic REST Server הופך את ה-TerraMaster NAS שלך לשרת מאגרי גיבוי עבור לקוח הגיבוי restic: לקוחות מתחברים ב-HTTP עם ה-backend rest: ושומרים נתוני גיבוי מוצפנים בתיקיית הנתונים של TOS, בקונטיינר אחד. ארוז מתמונת הקונטיינר הרשמית restic/rest-server (BSD-2-Clause). אין ממשק אינטרנט; השתמשו בלקוח restic. משתמש ההתחברות הוא restic; הסיסמה שלו נוצרת באופן אקראי בהפעלה הראשונה ונשמרת כ-.password בתיקיית הנתונים. קראו את הקובץ והשתמשו ב-rest:http://restic:<password>@<כתובת NAS>:18162/ ככתובת ה-URL של המאגר. שמרו על .password פרטי וגבו אותו יחד עם הנתונים שלכם. החיבור הוא HTTP רגיל והסיסמה נשלחת ללא הצפנה: רק ברשת LAN מהימנה, לעולם אל תחשפו אותו לאינטרנט. ההורדה הראשונה היא כ-8 MB."
