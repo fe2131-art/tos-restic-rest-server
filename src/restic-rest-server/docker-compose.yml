@@ -10,18 +10,23 @@ services:
     image: restic/rest-server:0.15.0
     container_name: __APP_ID__
     restart: unless-stopped
+    # V1 fix 2026-12-14: the image declares no User
+    # (config.User empty, verified from the registry
+    # config blob). Runs as 1000:1000; the TOS
+    # installer chowns the data folder to this user.
+    user: "1000:1000"
+    # /data is the server's repository directory (the
+    # image's declared volume, DATA_DIRECTORY=/data):
+    # every restic backup repository lives here,
+    # together with the generated login password file
+    # (.password) and the .htpasswd file (see the
+    # entrypoint below). Mounting the TOS data folder
+    # keeps the backups across restarts and upgrades.
+    # An empty data folder is safe: the wrapper creates
+    # the login user on first start and the restic
+    # client creates the repository directories when it
+    # first connects (verified live).
     volumes:
-      # /data is the server's repository directory (the
-      # image's declared volume, DATA_DIRECTORY=/data):
-      # every restic backup repository lives here,
-      # together with the generated login password file
-      # (.password) and the .htpasswd file (see the
-      # entrypoint below). Mounting the TOS data folder
-      # keeps the backups across restarts and upgrades.
-      # An empty data folder is safe: the wrapper creates
-      # the login user on first start and the restic
-      # client creates the repository directories when it
-      # first connects (verified live).
       - /Volume1/DockerAppData/__APP_ID__/data:/data
     # REST backend API port only (8000 inside the
     # container). There is no web UI; the restic backup
